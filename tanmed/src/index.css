@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #040F11;
+    color: #F1F5F6;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #040F11;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid #7BE4DC;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(123, 228, 220, 0.25);
+    color: #F1F5F6;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #040F11;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(223, 208, 184, 0.22);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(123, 228, 220, 0.45);
+  }
+}
+
+/* Hide scrollbars cleanly on editorial horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Refined brand surfaces */
+.surface-editorial {
+  background:
+    radial-gradient(75% 45% at 50% 0%, rgba(223, 208, 184, 0.08) 0%, transparent 65%),
+    linear-gradient(180deg, #040F11 0%, #06181A 45%, #040F11 100%);
+}
+
+.surface-deep {
+  background:
+    radial-gradient(60% 50% at 85% 20%, rgba(123, 228, 220, 0.06) 0%, transparent 60%),
+    linear-gradient(180deg, #051315 0%, #06181A 60%, #040F11 100%);
+}
+
+.hairline {
+  border-color: rgba(241, 245, 246, 0.09);
+}
+
+.hairline-accent {
+  border-color: rgba(123, 228, 220, 0.16);
+}
+
+.glass-nav {
+  background: rgba(4, 15, 17, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(241, 245, 246, 0.08);
+}
+
+.glass-subtle {
+  background: rgba(6, 24, 26, 0.62);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(241, 245, 246, 0.1);
+}
+
+/* Animated subtle link underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, #DFD0B8, #7BE4DC);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active='true']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Ambient rising clinical-dust motes */
+@keyframes floatMote {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(14px, -78px, 0);
+    opacity: 0;
+  }
+}
+
+.animate-mote {
+  animation: floatMote var(--mote-dur, 10s) ease-in-out var(--mote-delay, 0s) infinite;
+}
+
+/* Slow ambient marquee */
+@keyframes slowMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: slowMarquee 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle hotspot radar ring */
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  75% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.animate-hotspot {
+  animation: hotspotPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Subtle slow ambient gradient shift */
+@keyframes ambientShift {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.animate-ambient {
+  animation: ambientShift 12s ease-in-out infinite;
+}
+
+/* Subtle scroll cue line */
+@keyframes scrollLine {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollLine 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Honor reduced motion globally for CSS animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-mote,
+  .animate-marquee,
+  .animate-hotspot,
+  .animate-ambient,
+  .animate-scroll-line {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
